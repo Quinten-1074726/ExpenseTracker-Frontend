@@ -24,6 +24,7 @@ export default defineConfig([
     },
     rules: {
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      "react/prop-types": 0, "react-hooks/set-state-in-effect": 0
     },
   },
 ])
