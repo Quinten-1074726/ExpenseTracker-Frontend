@@ -1,1 +1,231 @@
 @import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+/* THEME TOKENS (CSS variables) */
+:root {
+  --font-sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+    "Apple Color Emoji", "Segoe UI Emoji";
+
+  /* base */
+  --bg: 10 12 15;         /* #0a0c0f -> dieper, neutraler */
+  --surface: 255 255 255;
+  --border: 255 255 255;
+
+  /* text */
+  --text: 245 245 245;    /* iets zachter dan puur wit */
+  --muted: 200 200 200;
+
+  /* accent = muted gold / bronze */
+  --gold: 198 167 120;         /* soft bronze */
+  --gold-strong: 223 205 168;  /* champagne highlight */
+  --gold-deep: 138 112 72;     /* bruin/bronze voor hover rand */
+
+  /* optioneel voor "glow" */
+  --glow: 223 205 168;
+}
+
+
+/* BASE STYLES */
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+    body {
+    font-family: var(--font-sans);
+    color: rgb(var(--text) / 0.92);
+    background:
+        radial-gradient(900px 500px at 18% 0%, rgb(var(--glow) / 0.09), transparent 60%),
+        radial-gradient(700px 450px at 82% 12%, rgb(var(--gold) / 0.06), transparent 62%),
+        radial-gradient(500px 500px at 50% 110%, rgb(var(--gold-deep) / 0.06), transparent 60%),
+        rgb(var(--bg));
+    }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: rgb(var(--gold) / 0.35);
+  }
+}
+
+/* COMPONENT CLASSES */
+@layer components {
+  /* Layout containers */
+  .container-app {
+    @apply mx-auto max-w-5xl px-6;
+  }
+
+  /* Cards / surfaces */
+  .card {
+    @apply rounded-2xl border p-6;
+    border-color: rgb(var(--border) / 0.10);
+    background-color: rgb(var(--surface) / 0.05);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  }
+
+  .card-hover {
+    @apply transition;
+  }
+
+    .card-hover:hover {
+    background-color: rgb(var(--surface) / 0.08);
+    border-color: rgb(var(--gold-deep) / 0.35);
+    }
+
+  /* Text helpers */
+  .text-muted {
+    color: rgb(var(--muted) / 0.65);
+  }
+
+  .title {
+    @apply text-2xl font-bold tracking-tight;
+  }
+
+  .subtitle {
+    @apply text-sm;
+    color: rgb(var(--muted) / 0.65);
+  }
+
+  /* Buttons (NO @apply custom classes inside other classes) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl px-4 py-2 text-sm font-semibold
+           transition focus:outline-none;
+  }
+
+    .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+            rounded-xl px-4 py-2 text-sm font-semibold transition;
+    background-color: rgb(var(--gold-strong));
+    color: rgb(15 15 15 / 0.92);
+    }
+
+    .btn-primary:hover {
+    filter: brightness(1.03);
+    }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl px-4 py-2 text-sm font-semibold transition border;
+    border-color: rgb(var(--border) / 0.12);
+    background-color: rgb(var(--surface) / 0.06);
+    color: rgb(var(--text) / 0.85);
+  }
+
+  .btn-secondary:hover {
+    background-color: rgb(var(--surface) / 0.10);
+    border-color: rgb(var(--gold) / 0.22);
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl px-4 py-2 text-sm font-semibold transition;
+    background-color: rgb(239 68 68 / 0.90);
+    color: rgb(255 255 255 / 0.95);
+  }
+
+  .btn-danger:hover {
+    filter: brightness(1.05);
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full rounded-xl border px-4 py-2 text-sm transition focus:outline-none;
+    border-color: rgb(var(--border) / 0.16);
+    background-color: rgb(255 255 255 / 0.06);
+    color: rgb(255 255 255 / 0.95);
+    caret-color: rgb(var(--gold-strong));
+}
+  }
+
+  .input::placeholder,
+  .textarea::placeholder {
+    color: rgb(255 255 255 / 0.35);
+  }
+
+  .input:focus {
+    box-shadow: 0 0 0 3px rgb(var(--glow) / 0.16);
+    border-color: rgb(var(--gold) / 0.45);
+  }
+
+  .label {
+    @apply mb-1 block text-sm font-medium;
+    color: rgb(var(--text) / 0.82);
+  }
+
+  /* Select + Textarea: repeat utilities instead of @apply input */
+  .select {
+    @apply w-full rounded-xl border px-4 py-2 text-sm transition focus:outline-none;
+    border-color: rgb(var(--border) / 0.12);
+    background-color: rgb(0 0 0 / 0.25);
+    color: rgb(var(--text) / 0.92);
+  }
+
+  .select:focus {
+    box-shadow: 0 0 0 3px rgb(var(--glow) / 0.16);
+    border-color: rgb(var(--gold) / 0.45);
+  }
+
+  .textarea {
+    @apply w-full rounded-xl border px-4 py-2 text-sm transition focus:outline-none;
+    border-color: rgb(var(--border) / 0.16);
+    background-color: rgb(255 255 255 / 0.06);
+    color: rgb(255 255 255 / 0.95);
+    caret-color: rgb(var(--gold-strong));
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .textarea:focus {
+    box-shadow: 0 0 0 3px rgb(var(--glow) / 0.16);
+    border-color: rgb(var(--gold) / 0.45);
+  }
+
+  /* Links */
+  .link {
+    @apply underline underline-offset-4 transition;
+    .link { color: rgb(var(--gold-strong)); }
+  }
+
+  .link:hover {
+    color: rgb(var(--gold-strong) / 0.85);
+  }
+
+  /* Header / navbar */
+  .topbar {
+    @apply sticky top-0 z-10 border-b backdrop-blur;
+    border-color: rgb(var(--border) / 0.10);
+    background-color: rgb(0 0 0 / 0.35);
+
+}
+
+/* UTILITY CLASSES */
+@layer utilities {
+  .border-soft {
+    border-color: rgb(var(--border) / 0.10);
+  }
+
+  .bg-surface {
+    background-color: rgb(var(--surface) / 0.05);
+  }
+
+  .text-gold {
+    color: rgb(var(--gold-strong)); 
+  }
+}
+
+
+
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: rgb(255 255 255 / 0.95) !important;
+  transition: background-color 9999s ease-in-out 0s;
+  box-shadow: 0 0 0px 1000px rgba(255,255,255,0.06) inset !important;
+}

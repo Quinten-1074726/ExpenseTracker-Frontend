@@ -1,34 +1,24 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { NavLink, Outlet } from "react-router-dom";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="min-h-screen">
+      <header className="topbar">
+        <div className="container-app flex items-center justify-between py-4">
+          <h1 className="title">
+            Expense<span className="text-gold">Tracker</span>
+          </h1>
 
-export default App
+          <nav className="flex items-center gap-4">
+            <NavLink className="text-muted hover:text-white" to="/expenses">Expenses</NavLink>
+            <NavLink className="btn btn-secondary" to="/expenses/new">New</NavLink>
+          </nav>
+        </div>
+      </header>
+
+      <main className="container-app py-8">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
