@@ -3,10 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { login } from "../services/authApi"
 import { setToken } from "../services/authStorage";
 
-
 export default function LoginPage() {
-  const [username, setUsername] = useState("admin");
-  const [password, setPassword] = useState("admin");
+  const [username, setUsername] = useState("user");
+  const [password, setPassword] = useState("password");
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 

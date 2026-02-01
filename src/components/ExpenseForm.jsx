@@ -42,7 +42,7 @@ function handleSubmit(e) {
   const payload = {
     title: form.title.trim(),
     description: form.description.trim(),
-    amount: String(form.amount).trim(),   // ✅ STRING, geen Number()
+    amount: String(form.amount).trim(),   
     date: form.date.trim(),
     category: form.category.trim(),
   };
