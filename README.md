@@ -1,16 +1,92 @@
-# React + Vite
+# ExpenseTracker Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Dit is de frontend van de **ExpenseTracker** applicatie.  
+De frontend is gebouwd met **React** en **Vite** en communiceert met de ExpenseTracker backend via een REST API.
 
-Currently, two official plugins are available:
+De applicatie biedt een overzichtelijk dashboard waarin gebruikers hun expenses kunnen bekijken, toevoegen, bewerken en verwijderen.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Functionaliteit
 
-## React Compiler
+De frontend ondersteunt de volgende functionaliteiten:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Overzicht van alle expenses
+- Detailweergave per expense (met eigen URL)
+- Aanmaken van nieuwe expenses
+- Bewerken van bestaande expenses
+- Verwijderen van expenses
+- Automatisch bijwerken van het overzicht na wijzigingen
+- Pagination
+- Authenticatie via login met JWT
+- Beveiligde routes (alleen toegankelijk na inloggen)
 
-## Expanding the ESLint configuration
+## Mappenstructuur
+src/
+├── assets/ # Afbeeldingen en iconen
+├── components/ # Herbruikbare componenten
+│ ├── ExpenseList.jsx
+│ ├── ExpenseItem.jsx
+│ └── ProtectedRoute.jsx
+├── pages/ # Pagina's (routes)
+│ ├── ExpensesPage.jsx
+│ ├── ExpenseDetailPage.jsx
+│ ├── ExpenseFormPage.jsx
+│ └── LoginPage.jsx
+├── services/ # API- en auth-logica
+│ ├── expenseApi.js
+│ ├── authApi.js
+│ └── authStorage.js
+├── App.jsx # Layout en navigatie
+├── main.jsx # Router configuratie
+└── index.css # Styling
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+### Toelichting
+
+- **components/**  
+  Bevat herbruikbare UI-componenten zoals de expense lijst en route-beveiliging.
+
+- **pages/**  
+  Elke pagina heeft een eigen component en bijbehorende route.
+
+- **services/**  
+  Bevat alle logica voor communicatie met de backend en het opslaan van de JWT.
+
+- **ProtectedRoute.jsx**  
+  Zorgt ervoor dat pagina’s alleen toegankelijk zijn wanneer de gebruiker is ingelogd.
+
+## Authenticatie
+
+- Gebruikers loggen in via een loginpagina.
+- Bij succesvol inloggen wordt een JWT opgeslagen in `localStorage`.
+- Zonder geldige JWT wordt de gebruiker automatisch doorgestuurd naar `/login`.
+- Bij uitloggen wordt de token verwijderd en wordt toegang geblokkeerd.
+
+## Routing
+
+Elke expense heeft een eigen URL, bijvoorbeeld:
+/expenses/65a123abc456
+
+Hierdoor is het mogelijk om direct via de URL naar een specifieke expense te navigeren.
+
+## Communicatie met de backend
+
+De frontend communiceert met de backend via `fetch`:
+
+- `expenseApi.js` – alle CRUD-operaties voor expenses
+- `authApi.js` – login en tokenvalidatie
+- `authStorage.js` – opslaan en verwijderen van JWT
+
+## Installatie & starten
+
+1. Installeer dependencies:
+```bash
+npm install
+```
+2. Start de development server:
+```bash
+npm run dev
+```
+3. De applicatie is daarna beschikbaar op:
+http://localhost:5173
+
+
