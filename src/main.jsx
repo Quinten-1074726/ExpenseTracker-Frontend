@@ -4,6 +4,9 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import App from "./App.jsx";
 import "./index.css";
 
+import LoginPage from "./pages/LoginPage.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+
 import ExpensesPage from "./pages/ExpensesPage.jsx";
 import ExpenseDetailPage from "./pages/ExpenseDetailPage.jsx";
 import ExpenseFormPage from "./pages/ExpenseFormPage.jsx";
@@ -15,11 +18,12 @@ const router = createBrowserRouter([
     element: <App />,
     errorElement: <NotFound />,
     children: [
-      { path: "/", element: <ExpensesPage /> },
-      { path: "/expenses", element: <ExpensesPage /> },
-      { path: "/expenses/:id", element: <ExpenseDetailPage /> },
-      { path: "/expenses/new", element: <ExpenseFormPage /> },
-      { path: "/expenses/:id/edit", element: <ExpenseFormPage /> },
+      { path: "/login", element: <LoginPage /> },
+      { path: "/", element: <ProtectedRoute><ExpensesPage /></ProtectedRoute> },
+      { path: "/expenses", element: <ProtectedRoute><ExpensesPage /></ProtectedRoute> },
+      { path: "/expenses/:id", element: <ProtectedRoute><ExpenseDetailPage /></ProtectedRoute> },
+      { path: "/expenses/new", element: <ProtectedRoute><ExpenseFormPage /></ProtectedRoute> },
+      { path: "/expenses/:id/edit", element: <ProtectedRoute><ExpenseFormPage /></ProtectedRoute> },
       { path: "*", element: <NotFound /> }
     ],
   },

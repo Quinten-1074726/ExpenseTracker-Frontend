@@ -1,6 +1,15 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { clearToken, getToken } from "./services/authStorage";
 
 export default function App() {
+  const nav = useNavigate();
+  const token = getToken();
+
+  function handleLogout() {
+    clearToken();
+    nav("/login", { replace: true });
+  }
+
   return (
     <div className="min-h-screen">
       <header className="topbar">
@@ -10,8 +19,25 @@ export default function App() {
           </h1>
 
           <nav className="flex items-center gap-4">
-            <NavLink className="text-muted hover:text-white" to="/expenses">Expenses</NavLink>
-            <NavLink className="btn btn-secondary" to="/expenses/new">New</NavLink>
+            {}
+            {token && (
+              <>
+                <NavLink className="btn btn-secondary" to="/expenses/new">
+                  New
+                </NavLink>
+
+                <button className="btn btn-secondary" onClick={handleLogout}>
+                  Logout
+                </button>
+              </>
+            )}
+
+            {}
+            {!token && (
+              <NavLink className="btn btn-secondary" to="/login">
+                Login
+              </NavLink>
+            )}
           </nav>
         </div>
       </header>
