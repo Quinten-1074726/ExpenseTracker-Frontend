@@ -50,7 +50,7 @@ export default function ExpenseFormPage() {
     <div style={{ display: "grid", gap: 12 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
         <div>
-          <Link className="link" to="/expenses">← Terug</Link>
+          <Link className="link" to="/expenses">Terug</Link>
           <h2 style={{ margin: "10px 0 0" }}>{isEdit ? "Uitgave bewerken" : "Nieuwe uitgave"}</h2>
           <p className="text-muted" style={{ marginTop: 6 }}>
             Vul je uitgave in en klik op opslaan.
